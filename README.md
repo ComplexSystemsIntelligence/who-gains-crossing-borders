@@ -20,7 +20,7 @@ It applies them to the complete journal output of Austria, Croatia, Czechia, Hun
 ```
 pip install -r requirements.txt
 python -m pytest tests -q                 # 21 tests of the coding rules and the identities
-python -c "from collabpremium import fetch; fetch.download()"   # analysis tables from Zenodo, checksums verified
+python -c "from collabpremium import fetch; fetch.download()"   # analysis tables (already in data/derived/ after a clone), checksums verified
 python run_analysis.py                    # all numbers, tables and figures of the paper (about 3 minutes)
 python dashboard/build_dashboard.py       # rebuilds docs/index.html from results/
 ```
@@ -30,20 +30,20 @@ python dashboard/build_dashboard.py       # rebuilds docs/index.html from result
 With the archived tables it reproduces `results/numbers.json` exactly. The bootstrap is seeded (500 replicates; the environment variable
 `CP_BOOT` changes the number).
 
-In Colab, open the notebook and run all cells: it writes the package to disk, runs the tests, downloads the tables from Zenodo and
+In Colab, open the notebook and run all cells: it writes the package to disk, runs the tests, downloads the tables from the tagged release and
 shows every table and figure of the paper below the cells. The last section compares the recomputed numbers with those printed in the paper.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `collabpremium/` | `extract.py` (OpenAlex download), `classify.py` (collaboration types), `build.py` (analysis tables), `sjr.py` (journal quartiles), `estimands.py` (premiums, split of the paper-level gap on common support, group and two-window identities, researcher-by-paper bootstrap), `sample.py` (sample rules, prior performance), `validation.py` (check of the citations received by the end of 2016), `fetch.py` (download from Zenodo) |
+| `collabpremium/` | `extract.py` (OpenAlex download), `classify.py` (collaboration types), `build.py` (analysis tables), `sjr.py` (journal quartiles), `estimands.py` (premiums, split of the paper-level gap on common support, group and two-window identities, researcher-by-paper bootstrap), `sample.py` (sample rules, prior performance), `validation.py` (check of the citations received by the end of 2016), `fetch.py` (download of the analysis tables from the GitHub release or Zenodo) |
 | `tests/`, `conftest.py` | Unit tests |
 | `run_analysis.py` | The complete analysis, cell by cell (`# %%` marks) |
 | `make_colab_notebook.py` | Builds and executes `who_gains_from_crossing_borders.ipynb` from the sources |
 | `results/`, `figures/` | Outputs of the reference run |
 | `dashboard/`, `docs/` | Dashboard builder and the generated static site (GitHub Pages) |
-| `data/` | Description of the analysis tables; the tables themselves are on Zenodo |
+| `data/` | The two analysis tables (`data/derived/`) and their description |
 
 ## Rebuilding the data from OpenAlex
 

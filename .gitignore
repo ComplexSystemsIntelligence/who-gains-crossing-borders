@@ -1,5 +1,3 @@
-data/derived/*.parquet
-data/derived/audit.json
 data/cache*/
 paper/
 nb_build/

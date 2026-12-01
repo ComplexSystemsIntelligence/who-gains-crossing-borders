@@ -1,0 +1,20 @@
+{
+  "title": "Who gains from crossing borders? Analysis data, code and results dashboard",
+  "upload_type": "dataset",
+  "description": "<p>Data and code for the paper <em>Who gains from crossing borders? A within-researcher accounting of the international collaboration premium</em> (J. Zsiborács, L. Gadár, J. Abonyi, submitted to the Journal of Informetrics).</p><p>The archive contains the two analysis tables built from OpenAlex (<code>data/derived/works.parquet</code>: 853,197 journal articles published 2012–2023 with at least one author affiliated in Austria, Croatia, Czechia, Hungary, Slovakia or Slovenia; <code>data/derived/author_works.parquet</code>: 2,771,116 author–paper pairs of 397,367 researchers of these countries), their data dictionary (<code>data/README.md</code>), the Python package that retrieves the data and computes every number, table and figure of the paper, its unit tests, the Google Colab notebook, the result tables and the source of the interactive results dashboard (https://complexsystemsintelligence.github.io/who-gains-crossing-borders/).</p><p>Records carry OpenAlex work, author and institution identifiers so that every result can be traced to public OpenAlex data (CC0). The tables are provided for research on collaboration patterns at the aggregate level; they are not intended for the evaluation of individual researchers. Journal quartiles were matched to the SCImago Journal Rank (Best Quartile, SCImago Lab) and are included only as one quartile per paper; the SCImago source tables are not redistributed.</p>",
+  "notes": "Code: MIT License. Data and results: CC BY 4.0. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH), grant ADVANCED_26 – 157695.",
+  "creators": [
+    {"name": "Zsiborács, Judit", "affiliation": "Faculty of Business and Economics, University of Pannonia, Veszprém, Hungary"},
+    {"name": "Gadár, László", "affiliation": "HUN-REN–PE Complex Systems Monitoring Research Group, University of Pannonia, Veszprém, Hungary"},
+    {"name": "Abonyi, János", "affiliation": "HUN-REN–PE Complex Systems Monitoring Research Group, University of Pannonia, Veszprém, Hungary", "orcid": "0000-0001-8593-1493"}
+  ],
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["international research collaboration", "citation impact", "within-researcher comparison", "decomposition", "accounting identities", "OpenAlex", "Central Europe", "bibliometrics"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/ComplexSystemsIntelligence/who-gains-crossing-borders", "relation": "isSupplementTo"},
+    {"identifier": "https://complexsystemsintelligence.github.io/who-gains-crossing-borders/", "relation": "isDocumentedBy"},
+    {"identifier": "https://openalex.org", "relation": "isDerivedFrom"}
+  ]
+}

@@ -14,7 +14,7 @@ MODULES = [
     ("sjr", "Year-matched journal quartiles", "SCImago Best Quartile by ISSN and publication year. The source table is downloaded from the open `sjrdata` archive (fixed commit) and is not redistributed."),
     ("estimands", "Success rates, premiums and the exact identities", "Everything is computed from four counts per researcher. `gap_split` is the split of the paper-level gap, Eqs. (5) and (6) of the paper, with the symmetric and the two one-sided conventions; `group_gap` is Eq. (7) and `bennet` Eq. (8). `dispersion` estimates the spread of the underlying premiums, Eq. (3), and `pigeonhole` generates the researcher-by-paper bootstrap replicates."),
     ("sample", "Eligibility rules, windows and time-valid prior performance", "The rules were fixed before any premium was computed. Prior performance uses only citations received by the end of the baseline window."),
-    ("fetch", "Download of the analysis tables from Zenodo", "The two tables of the paper are archived on Zenodo. The download checks every file against the checksum recorded when the tables were built."),
+    ("fetch", "Download of the analysis tables", "The two tables of the paper are part of the tagged GitHub release, which is archived on Zenodo. The download checks every file against the checksum recorded when the tables were built."),
     ("validation", "Independent check of the citations received by the end of 2016", "For 120 baseline papers the citing works published before 2017 were counted through the `cites` filter and compared with the sum of the annual citation counts. The cell contains the code of the check and the result obtained on the retrieval day; `validation.run(works, key)` repeats it with 120 list requests."),
 ]
 
@@ -44,7 +44,7 @@ It contains the complete implementation in readable cells:
 4. the analysis, section by section, with the tables and figures of the paper shown below the cells;
 5. a comparison of the recomputed numbers with those printed in the paper.
 
-**Data.** The notebook reads `works.parquet` and `author_works.parquet`. If they are not in `data/derived/`, it downloads them from the Zenodo record of the paper (about 77 MB) and verifies their checksums, so no upload is needed in Colab. Setting `REBUILD = True` in Section 3 rebuilds the tables from OpenAlex instead (about 4,600 list requests with an API key, roughly 45 minutes); results then differ slightly from the paper because OpenAlex is updated continuously.
+**Data.** The notebook reads `works.parquet` and `author_works.parquet`. If they are not in `data/derived/`, it downloads them from the tagged GitHub release of the repository, which is archived on Zenodo (about 77 MB), and verifies their checksums, so no upload is needed in Colab. Setting `REBUILD = True` in Section 3 rebuilds the tables from OpenAlex instead (about 4,600 list requests with an API key, roughly 45 minutes); results then differ slightly from the paper because OpenAlex is updated continuously.
 
 Run time with the frozen tables: about five minutes, most of it for the three researcher-by-paper bootstraps (500 replicates each; set the environment variable `CP_BOOT` to a smaller number for a quick run, which changes the intervals only).
 """),

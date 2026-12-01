@@ -1,0 +1,26 @@
+{
+ "unique_works": 853197,
+ "truncated_in_list": 6142,
+ "full_byline_recovered": 6142,
+ "still_truncated": 0,
+ "ctype": {
+  "INTL": 337965,
+  "INST": 259615,
+  "SOLO": 131056,
+  "DOM": 98746,
+  "UNK": 25815
+ },
+ "incomplete_domestic": 40937,
+ "inclusive_not_strict": 57007,
+ "strict_not_inclusive": 0,
+ "t10_missing": 1621,
+ "retracted": 4,
+ "n_auth_gt20": 28496,
+ "n_auth_gt100": 6142,
+ "n_auth_max": 5000,
+ "cby_sum_over_cbc": 0.9981887918749492,
+ "cby_exact_share": 0.9749717826012047,
+ "journal_source": 812948,
+ "focal_author_work_rows": 2771116,
+ "focal_authors": 397367
+}
