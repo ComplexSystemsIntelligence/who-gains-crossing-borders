@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper and the archived data and code."
+title: "Who gains from crossing borders? Code, data access and results dashboard"
+type: software
+authors:
+  - family-names: Zsiborács
+    given-names: Judit
+    affiliation: University of Pannonia
+  - family-names: Gadár
+    given-names: László
+    affiliation: University of Pannonia
+  - family-names: Abonyi
+    given-names: János
+    affiliation: University of Pannonia
+repository-code: "https://github.com/ComplexSystemsIntelligence/who-gains-crossing-borders"
+url: "https://complexsystemsintelligence.github.io/who-gains-crossing-borders/"
+license: MIT
+keywords:
+  - international research collaboration
+  - within-researcher comparison
+  - citation impact
+  - decomposition
+  - OpenAlex
+preferred-citation:
+  type: article
+  title: "Who gains from crossing borders? A within-researcher accounting of the international collaboration premium"
+  authors:
+    - family-names: Zsiborács
+      given-names: Judit
+    - family-names: Gadár
+      given-names: László
+    - family-names: Abonyi
+      given-names: János
+  year: 2026
+  notes: "Manuscript submitted to Journal of Informetrics"

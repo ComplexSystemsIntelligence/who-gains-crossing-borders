@@ -1,0 +1,10 @@
+data/derived/*.parquet
+data/derived/audit.json
+data/cache*/
+paper/
+nb_build/
+colab/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mplcache/
