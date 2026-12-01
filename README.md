@@ -27,8 +27,7 @@ python run_analysis.py                    # all numbers, tables and figures of t
 python dashboard/build_dashboard.py       # rebuilds docs/index.html from results/
 ```
 
-`run_analysis.py` writes `results/` (result tables; `numbers.json` holds all 404 numbers quoted in the paper and
-`claims_check.csv` the verbal statements of the paper that the script asserts), `figures/` and the LaTeX tables in `paper/`.
+`run_analysis.py` writes `results/` (result tables; `numbers.json` holds all 404 numbers quoted in the paper), `figures/` and the LaTeX tables in `paper/`.
 With the archived tables it reproduces `results/numbers.json` exactly. The bootstrap is seeded (500 replicates; the environment variable
 `CP_BOOT` changes the number).
 

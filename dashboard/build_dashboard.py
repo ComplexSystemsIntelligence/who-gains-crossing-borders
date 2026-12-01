@@ -21,7 +21,10 @@ FONT = dict(family="Helvetica Neue, Helvetica, Arial, sans-serif", size=13, colo
 
 
 def rd(name):
-    return pd.read_csv(os.path.join(RES, name))
+    t = pd.read_csv(os.path.join(RES, name))
+    for c in [c for c in t.columns if pd.api.types.is_string_dtype(t[c])]:
+        t[c] = t[c].str.replace("--", "\u2013", regex=False)          # LaTeX dashes of the shared tables
+    return t
 
 
 def layout(fig, xtitle=None, ytitle=None, height=420, **kw):
@@ -71,7 +74,7 @@ SRC = {"main": ("Top-10% citation success, main cohort", {k: 100 * pg.loc[k, "es
                 {k: (100 * pg.loc[k, "lo"], 100 * pg.loc[k, "hi"]) for k in pg.index}),
        "q1": ("Q1 journal placement, papers with a quartile", qv.loc["Q1 journal placement"].to_dict(), None),
        "cq": ("Top-10% citation success, papers with a quartile", qv.loc["Top-10% citation success"].to_dict(), None)}
-CONV = {"sym": ("symmetric", "", "within"), "refD": ("non-international rates as reference", "_refD", "within_refD"),
+CONV = {"sym": ("average of both success rates", "", "within"), "refD": ("non-international rates as reference", "_refD", "within_refD"),
         "refI": ("international rates as reference", "_refI", "within_refI")}
 figs = {}
 for sk, (slab, v, ci) in SRC.items():
@@ -101,7 +104,7 @@ panel("gap", "Where the paper-level advantage comes from",
       "non-international or the average success rates.",
       [dict(name="outcome", label="Outcome", options=opts([(k, v[0]) for k, v in SRC.items()])),
        dict(name="conv", label="Convention", options=opts([(k, v[0]) for k, v in CONV.items()]))], figs,
-      "Intervals (main cohort, hover) span 1.96 standard errors from a researcher-by-paper bootstrap with 500 replicates.")
+      "Hovering over a bar of the main cohort shows its 95% interval (1.96 standard errors from a researcher-by-paper bootstrap with 500 replicates).")
 
 # ------------------------------------------------------------------ 2. the ladder of collaboration types
 tc = rd("type_contrasts.csv"); tm = rd("type_model.csv")
@@ -168,7 +171,7 @@ panel("overlap", "International and other papers of similar team size",
       "for two to five authors and grows with team size.",
       [dict(name="metric", label="Show", options=opts([("premium", "difference within matched cells"), ("match", "share of observations with a match"),
                                                        ("share", "distribution of team sizes")]))], figs,
-      "A matched cell is a researcher and a band of team size with papers of both kinds; cells are weighted by n_I n_D / (n_I + n_D).")
+      "A matched cell is a researcher and a band of team size with papers of both kinds. Cells with many papers of both kinds count more in the average.")
 
 # ------------------------------------------------------------------ 5. prior performance
 bq = rd("baseline_quintiles.csv"); ql = ["lowest", "2", "3", "4", "highest"]
@@ -239,7 +242,7 @@ panel("q1", "Journal placement versus citation success",
       f"On the papers with a SCImago quartile the within-researcher premium is about ten points for both outcomes, but the composition of "
       f"the gap differs: {NUM['qQshare']}% of the Q1 gap is found within researchers, against {NUM['qTshare']}% for citations on the same papers.",
       [dict(name="view", label="Show", options=opts([("joint", "joint classification of papers"), ("models", "fixed-effects coefficients")]))], figs,
-      "The split of the two gaps is shown in the first panel (outcome selector).")
+      "The split of the Q1 gap is shown in the first panel when Q1 journal placement is selected as outcome.")
 
 # ------------------------------------------------------------------ 8. robustness
 rb = rd("robustness.csv")
@@ -293,10 +296,9 @@ def table(df, cols, heads, fmt):
 
 i0, f1 = (lambda v: f"{int(v):,}"), (lambda v: f"{v:.1f}")
 sb = rd("sample_by_country.csv")
-T_SAMPLE = table(sb, list(sb.columns), ["Country", "Papers", "International (%)", "Top 10%, non-intl. (%)", "Top 10%, intl. (%)", "Researchers", "Comparable", "Mean intl. share (%)"],
+T_SAMPLE = table(sb, list(sb.columns), ["Country", "Papers", "International (%)", "Top 10%, non-intl. (%)", "Top 10%, intl. (%)", "Researchers", "Comparable researchers", "Mean intl. share (%)"],
                  {"works": i0, "researchers": i0, "comparable": i0, "intl_share": f1, "top_dom": f1, "top_intl": f1, "mean_q": f1})
 sf = rd("sample_flow.csv"); T_FLOW = table(sf, ["step", "works"], ["Step", "Works"], {"works": i0})
-cc = rd("claims_check.csv"); T_CLAIMS = table(cc.assign(holds=cc.holds.map({True: "✓", False: "✗"})), ["claim", "holds"], ["Statement in the paper", "Holds"], {})
 
 CARDS = [(NUM["gapG"] + " pp", "paper-level gap in top-10% rates"), (NUM["withinShare"] + "%", "of the gap found within researchers"),
          (NUM["RD"] + " pp", "mean premium of comparable researchers"), (NUM["feTeam"] + " pp", "coefficient at a given team size"),
@@ -306,7 +308,7 @@ CARDS = [(NUM["gapG"] + " pp", "paper-level gap in top-10% rates"), (NUM["within
 os.makedirs(DOCS, exist_ok=True)
 open(os.path.join(DOCS, "plotly.min.js"), "w", encoding="utf-8").write(get_plotlyjs())
 open(os.path.join(DOCS, ".nojekyll"), "w").write("")
-nav = "".join(f'<a href="#{p["id"]}">{html.escape(p["title"])}</a>' for p in PANELS) + '<a href="#data">Sample and data</a><a href="#checks">Checks</a>'
+nav = "".join(f'<a href="#{p["id"]}">{html.escape(p["title"])}</a>' for p in PANELS) + '<a href="#data">Sample and data</a>'
 
 
 def panel_html(p):
@@ -336,7 +338,7 @@ h2{{margin:0 0 8px;font-size:20px;color:#1D637C}} .note{{font-size:13px;color:#5
 .card{{background:#fff;border:1px solid #e3e3e3;border-radius:6px;padding:12px 14px}} .card b{{display:block;font-size:24px;color:#1D637C}}
 .card span{{font-size:13px;color:#444}}
 table{{border-collapse:collapse;font-size:14px;width:100%;margin:8px 0 14px}} th,td{{border-bottom:1px solid #e5e5e5;padding:5px 8px;text-align:left}}
-th{{background:#f3f6f7}} td:not(:first-child){{text-align:right}} #checks td:last-child{{text-align:center}}
+th{{background:#f3f6f7}} td:not(:first-child){{text-align:right}}
 .links a{{display:inline-block;margin:6px 14px 0 0;padding:5px 12px;border:1px solid #fff;border-radius:4px;text-decoration:none}}
 footer{{font-size:13px;color:#555;max-width:1100px;margin:0 auto;padding:0 4vw 40px}}
 </style></head><body>
@@ -349,9 +351,8 @@ footer{{font-size:13px;color:#555;max-width:1100px;margin:0 auto;padding:0 4vw 4
 <p class="note">{html.escape(CFG['data_notice'])}</p></section>
 {''.join(panel_html(p) for p in PANELS)}
 <section id="data"><h2>Sample and data</h2><p>{html.escape(CFG['data_text'])}</p>{T_SAMPLE}<h3>Sample flow</h3>{T_FLOW}</section>
-<section id="checks"><h2>Checks</h2><p>The analysis script asserts every verbal statement of the paper against the data; the run that produced these results passed all of them.</p>{T_CLAIMS}</section>
 </main>
-<footer><p>{html.escape(CFG['citation'])}</p><p>Built from the result tables of the repository with plotly {plotly.__version__}. Code: MIT licence. Data: CC BY 4.0, derived from OpenAlex (CC0).</p><p>Supported by the National Research, Development and Innovation Office (NKFIH) of Hungary, grant ADVANCED_26 – 157695.</p></footer>
+<footer><p>{html.escape(CFG['citation'])}</p><p>Built from the result tables of the repository. Code: MIT licence. Data: CC BY 4.0, derived from OpenAlex (CC0).</p><p>Supported by the National Research, Development and Innovation Office (NKFIH) of Hungary, grant ADVANCED_26 – 157695.</p></footer>
 <script src="plotly.min.js"></script>
 <script>
 const PANELS = {json.dumps({p['id']: dict(controls=[c['name'] for c in p['controls']], figs=p['figs']) for p in PANELS}, separators=(',', ':'))};

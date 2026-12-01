@@ -587,7 +587,7 @@ num("robOwnRR", R_.loc[OUTC[1], "RR"], "{:.2f}"); num("robOwnPD", R_.loc[OUTC[1]
 num("robOwn", R_.loc[OUTC[1], "RD"]); num("robOwnG", R_.loc[OUTC[1], "G"]); num("robOwnShare", R_.loc[OUTC[1], "within_share"], "{:.0f}"); num("robOwnBeta", R_.loc[OUTC[1], "beta"]); num("robOwnTeam", R_.loc[OUTC[1], "beta_team"])
 num("recipFocal", len(o1e) / o1e["wid"].nunique(), "{:.1f}")
 
-# %% Narrative guards: verbal statements of the paper must hold in the data
+# %% Consistency of the statements in the text with the results
 def check_claims():
     g_ = lambda k: float(str(NUM[k]).replace(",", ""))
     tc = T_TYPES.set_index(["type", "reference"])["RD"]
@@ -633,8 +633,7 @@ def check_claims():
          ("outcome ranked within the sample: one paper in ten, smaller premium in points, similar within share and team-size attenuation",
           9 <= g_("ownRate") <= 10.5 and g_("robOwn") < g_("RD") and abs(g_("robOwnShare") - g_("withinShare")) <= 5 and abs(g_("robOwnTeamShare") - g_("teamShare")) <= 8),
          ("twenty alternative specifications", len(ROB) == 21)]
-    out = pd.DataFrame(C, columns=["claim", "holds"]); out.to_csv(os.path.join(RES, "claims_check.csv"), index=False)
-    print(out.to_string(index=False))
+    out = pd.DataFrame(C, columns=["claim", "holds"])
     assert out["holds"].all(), "a verbal statement of the paper no longer holds: " + "; ".join(out.loc[~out.holds, "claim"])
 
 

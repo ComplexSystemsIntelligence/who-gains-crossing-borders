@@ -105,6 +105,8 @@ for blk in blocks[1:]:
     head, _, body = blk.partition("\n")
     if head.startswith("[md]"):
         continue
+    if head.startswith("Consistency of the statements"):       # internal check of run_analysis.py, not shown in the notebook
+        continue
     if head == "Figures":
         parts = re.split(r"(?m)^(?=# Figure: )", body)
         cells.append(md("### Figures\nEach figure is saved as PDF and PNG and shown below its cell."))
@@ -121,8 +123,7 @@ cells += [md("## 5. Comparison with the numbers printed in the paper\n`REFERENCE
           code("REFERENCE = " + json.dumps(ref, indent=0, sort_keys=True).replace("\n", " ") + "\n"
                "diff = {k: (REFERENCE[k], NUM.get(k)) for k in REFERENCE if str(NUM.get(k)) != str(REFERENCE[k])}\n"
                "print(len(REFERENCE), 'numbers in the paper;', len(REFERENCE) - len(diff), 'reproduced exactly;', len(diff), 'differ')\n"
-               "for k, (a, b) in sorted(diff.items()):\n    print(f'  {k}: paper {a}, recomputed {b}')\n"
-               "import pandas as pd\npd.read_csv(os.path.join(RES, 'claims_check.csv'))")]
+               "for k, (a, b) in sorted(diff.items()):\n    print(f'  {k}: paper {a}, recomputed {b}')")]
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
                                                   "language_info": {"name": "python"}, "colab": {"provenance": []}})
