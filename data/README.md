@@ -1,6 +1,6 @@
 # Analysis tables
 
-The two tables are archived on Zenodo (https://doi.org/10.5281/zenodo.PENDING) and are downloaded with
+The two tables are archived on Zenodo (https://doi.org/10.5281/zenodo.24715109) and are downloaded with
 
 ```
 python -c "from collabpremium import fetch; fetch.download()"

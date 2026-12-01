@@ -1,7 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper and the archived data and code."
-title: "Who gains from crossing borders? Code, data access and results dashboard"
-type: software
+title: "Who gains from crossing borders? Analysis data, code and results dashboard"
+type: dataset
+doi: "10.5281/zenodo.24715109"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24715109"
+    description: "Zenodo archive, all versions"
+  - type: doi
+    value: "10.5281/zenodo.24715110"
+    description: "Zenodo archive, version v1.0.0"
 authors:
   - family-names: Zsiborács
     given-names: Judit
@@ -12,9 +20,14 @@ authors:
   - family-names: Abonyi
     given-names: János
     affiliation: University of Pannonia
+    orcid: "https://orcid.org/0000-0001-8593-1493"
 repository-code: "https://github.com/ComplexSystemsIntelligence/who-gains-crossing-borders"
 url: "https://complexsystemsintelligence.github.io/who-gains-crossing-borders/"
-license: MIT
+license:
+  - CC-BY-4.0
+  - MIT
+version: "v1.0.1"
+date-released: "2026-12-01"
 keywords:
   - international research collaboration
   - within-researcher comparison

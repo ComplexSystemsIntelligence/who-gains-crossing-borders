@@ -3,7 +3,7 @@
  "subtitle": "A within-researcher accounting of the international collaboration premium: results dashboard",
  "authors": "Judit Zsiborács, László Gadár, János Abonyi (University of Pannonia)",
  "repo_url": "https://github.com/ComplexSystemsIntelligence/who-gains-crossing-borders",
- "doi_url": "https://doi.org/10.5281/zenodo.PENDING",
+ "doi_url": "https://doi.org/10.5281/zenodo.24715109",
  "colab_url": "https://colab.research.google.com/github/ComplexSystemsIntelligence/who-gains-crossing-borders/blob/main/who_gains_from_crossing_borders.ipynb",
  "about": "Internationally co-authored papers are cited more than domestic ones. This dashboard shows how much of that advantage remains when each researcher's international papers are compared with the same researcher's other papers, who shows the premium, and whether placement in first-quartile journals tells the same story. The data are the complete journal output of Austria, Croatia, Czechia, Hungary, Slovakia and Slovenia in OpenAlex, 2012–2023; the main cohort covers 2017–2021.",
  "data_notice": "All figures are aggregates over groups of researchers or papers. The dashboard shows no values for individual researchers, and the results are not meant for evaluating individuals.",

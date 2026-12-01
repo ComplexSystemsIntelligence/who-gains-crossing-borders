@@ -14,7 +14,7 @@ import requests
 
 REPO = "ComplexSystemsIntelligence/who-gains-crossing-borders"
 DATA_TAG = "v1.0.0"                  # release whose data/derived/ holds the tables
-ZENODO_RECORD = "PENDING"            # Zenodo record id of the archived release
+ZENODO_RECORD = "24715110"           # Zenodo record of release v1.0.0 (concept DOI 10.5281/zenodo.24715109)
 FILES = {                            # file name -> SHA-256 of the archived version
     "works.parquet": "8a135b910e8f468af08c60341c132bc207e284ba87b7339d7b650657ffa4af6c",
     "author_works.parquet": "03899c8342de631504e35b1a6f2678b062853fe660c7fdb1550e6642daee1a88",

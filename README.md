@@ -1,5 +1,7 @@
 # Who gains from crossing borders?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24715109.svg)](https://doi.org/10.5281/zenodo.24715109)
+
 Code, data and results dashboard for the paper
 
 > Zsiborács, J., Gadár, L., Abonyi, J. (2026). *Who gains from crossing borders? A within-researcher accounting of the international collaboration premium.* Manuscript submitted to *Journal of Informetrics*.
@@ -12,7 +14,7 @@ It applies them to the complete journal output of Austria, Croatia, Czechia, Hun
 | | |
 |---|---|
 | Results dashboard | https://complexsystemsintelligence.github.io/who-gains-crossing-borders/ |
-| Data and code archive (Zenodo) | https://doi.org/10.5281/zenodo.PENDING |
+| Data and code archive (Zenodo) | https://doi.org/10.5281/zenodo.24715109 |
 | Notebook in Google Colab | [open](https://colab.research.google.com/github/ComplexSystemsIntelligence/who-gains-crossing-borders/blob/main/who_gains_from_crossing_borders.ipynb) |
 
 ## Quick start
@@ -64,7 +66,7 @@ and are included only as values matched to each paper.
 
 ## Licence and citation
 
-Code: MIT licence (`LICENSE`). Data and results: CC BY 4.0. Please cite the paper and the Zenodo record (https://doi.org/10.5281/zenodo.PENDING);
+Code: MIT licence (`LICENSE`). Data and results: CC BY 4.0. Please cite the paper and the Zenodo record (https://doi.org/10.5281/zenodo.24715109);
 `CITATION.cff` has the details.
 
 The work was supported by the National Research, Development and Innovation Office (NKFIH) of Hungary under grant ADVANCED_26 – 157695.
