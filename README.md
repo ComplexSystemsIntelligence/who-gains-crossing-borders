@@ -67,4 +67,4 @@ and are included only as values matched to each paper.
 Code: MIT licence (`LICENSE`). Data and results: CC BY 4.0. Please cite the paper and the Zenodo record (https://doi.org/10.5281/zenodo.PENDING);
 `CITATION.cff` has the details.
 
-The work was supported by the National Research, Development and Innovation Office (NKFIH) of Hungary under grant OTKA 143482.
+The work was supported by the National Research, Development and Innovation Office (NKFIH) of Hungary under grant ADVANCED_26 – 157695.

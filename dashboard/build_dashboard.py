@@ -351,7 +351,7 @@ footer{{font-size:13px;color:#555;max-width:1100px;margin:0 auto;padding:0 4vw 4
 <section id="data"><h2>Sample and data</h2><p>{html.escape(CFG['data_text'])}</p>{T_SAMPLE}<h3>Sample flow</h3>{T_FLOW}</section>
 <section id="checks"><h2>Checks</h2><p>The analysis script asserts every verbal statement of the paper against the data; the run that produced these results passed all of them.</p>{T_CLAIMS}</section>
 </main>
-<footer><p>{html.escape(CFG['citation'])}</p><p>Built from the result tables of the repository with plotly {plotly.__version__}. Code: MIT licence. Data: CC BY 4.0, derived from OpenAlex (CC0).</p></footer>
+<footer><p>{html.escape(CFG['citation'])}</p><p>Built from the result tables of the repository with plotly {plotly.__version__}. Code: MIT licence. Data: CC BY 4.0, derived from OpenAlex (CC0).</p><p>Supported by the National Research, Development and Innovation Office (NKFIH) of Hungary, grant ADVANCED_26 – 157695.</p></footer>
 <script src="plotly.min.js"></script>
 <script>
 const PANELS = {json.dumps({p['id']: dict(controls=[c['name'] for c in p['controls']], figs=p['figs']) for p in PANELS}, separators=(',', ':'))};
